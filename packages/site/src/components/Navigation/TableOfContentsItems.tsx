@@ -153,10 +153,10 @@ function LinkItem({
   );
 }
 
-const NestedToc = ({ heading }: { heading: NestedHeading }) => {
+const NestedToc = ({ heading, expandToc = false }: { heading: NestedHeading; expandToc?: boolean }) => {
   const { pathname } = useLocation();
   const baseurl = useBaseurl();
-  const startOpen = childrenOpen([heading], pathname, baseurl).includes(heading.id);
+  const startOpen = expandToc ? true : childrenOpen([heading], pathname, baseurl).includes(heading.id);
   const nav = useNavigation();
   const [open, setOpen] = React.useState(startOpen);
   useEffect(() => {

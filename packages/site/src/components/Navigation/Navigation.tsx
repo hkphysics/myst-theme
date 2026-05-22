@@ -17,6 +17,7 @@ export const PrimaryNavigation = ({
   mobileOnly,
   footer,
   navbarEnd,
+  expand_all,
 }: {
   children?: React.ReactNode;
   projectSlug?: string;
@@ -25,6 +26,7 @@ export const PrimaryNavigation = ({
   mobileOnly?: boolean;
   footer?: React.ReactNode;
   navbarEnd?: GenericParent;
+  expand_all?: boolean;
 }) => {
   const config = useSiteManifest();
   if (!config) return null;
@@ -45,6 +47,7 @@ export const PrimaryNavigation = ({
       headings={headings}
       footer={footer}
       navbarEnd={navbarEnd}
+      expand_all={expand_all}
     />
   );
 };
@@ -68,6 +71,7 @@ export const ConfigurablePrimaryNavigation = ({
   headings,
   footer,
   navbarEnd,
+  expand_all,
 }: {
   children?: React.ReactNode;
   sidebarRef?: React.RefObject<HTMLDivElement>;
@@ -77,6 +81,7 @@ export const ConfigurablePrimaryNavigation = ({
   headings?: Heading[];
   footer?: React.ReactNode;
   navbarEnd?: GenericParent;
+  expand_all?: boolean;
 }) => {
   const [open, setOpen] = useNavOpen();
   const top = useThemeTop();
@@ -107,16 +112,17 @@ export const ConfigurablePrimaryNavigation = ({
           onClick={() => setOpen(false)}
         ></div>
       )}
-      <PrimarySidebar
-        // The actual sidebar panel is here; the overlay backdrop is above.
-        sidebarRef={sidebarRef}
-        nav={nav}
-        headings={headings}
-        footer={footer}
-        navbarEnd={navbarEnd}
-        hide_toc={hide_toc}
-        mobileOnly={mobileOnly}
-      />
+        <PrimarySidebar
+          // The actual sidebar panel is here; the overlay backdrop is above.
+          sidebarRef={sidebarRef}
+          nav={nav}
+          headings={headings}
+          footer={footer}
+          navbarEnd={navbarEnd}
+          hide_toc={hide_toc}
+          mobileOnly={mobileOnly}
+          expand_all={expand_all}
+        />
       {children}
     </>
   );

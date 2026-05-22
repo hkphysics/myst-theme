@@ -155,6 +155,7 @@ export const PrimarySidebar = ({
   headings,
   hide_toc,
   mobileOnly,
+  expand_all,
 }: {
   sidebarRef?: React.RefObject<HTMLElement>;
   nav?: SiteManifest['nav'];
@@ -163,6 +164,7 @@ export const PrimarySidebar = ({
   navbarEnd?: GenericParent;
   hide_toc?: boolean;
   mobileOnly?: boolean;
+  expand_all?: boolean;
 }) => {
   const top = useThemeTop();
   const { bannerState } = useBannerState();
@@ -245,7 +247,7 @@ export const PrimarySidebar = ({
                 sidebarSectionInsetClass,
               )}
             >
-              <Toc headings={headings} />
+              <Toc headings={headings} expandToc={expand_all} />
             </nav>
           )}
         </div>
